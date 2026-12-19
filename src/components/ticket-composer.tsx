@@ -150,6 +150,7 @@ export function TicketComposer({
   // A draft that a model wrote: running, the instruction for the next one, what the
   // field held before (to undo it) and what to tell the person about it.
   const [assisting, setAssisting] = useState(false);
+  const presetMenu = useRef<HTMLDetailsElement>(null);
   const [instruction, setInstruction] = useState("");
   const [undo, setUndo] = useState<string | null>(null);
   const [undoLanguage, setUndoLanguage] = useState<string | null>(null);
@@ -523,26 +524,6 @@ export function TicketComposer({
               }}
             />
           )}
-        {!internal && presets.length > 0 && conversation.actions.includes("ticket.reply") && (
-          <div className="assist-presets" role="group" aria-label={t("assistPresets")}>
-            {presets.map((preset) => (
-              <button
-                key={preset.id}
-                type="button"
-                title={t("assistPresetHint")}
-                disabled={
-                  assisting || sending || !composer.ready || composer.needsAudience || !canWrite
-                }
-                onClick={() => {
-                  void assist(false, preset.id);
-                }}
-              >
-                <Sparkles size={12} aria-hidden />
-                {preset.name}
-              </button>
-            ))}
-          </div>
-        )}
         <div className="assist-row">
           {!internal && conversation.actions.includes("ticket.reply") && (
             <CannedPicker
@@ -583,6 +564,32 @@ export function TicketComposer({
             <Sparkles size={14} />
             {t(assisting ? "assistWorking" : "assistButton")}
           </button>
+          {!internal && presets.length > 0 && conversation.actions.includes("ticket.reply") && (
+            <details ref={presetMenu} className="assist-presets">
+              <summary title={t("assistPresetHint")}>
+                <Sparkles size={14} aria-hidden />
+                {t("assistPresets")}
+                <ChevronDown size={12} aria-hidden />
+              </summary>
+              <div role="group" aria-label={t("assistPresets")}>
+                {presets.map((preset) => (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    disabled={
+                      assisting || sending || !composer.ready || composer.needsAudience || !canWrite
+                    }
+                    onClick={() => {
+                      presetMenu.current?.removeAttribute("open");
+                      void assist(false, preset.id);
+                    }}
+                  >
+                    {preset.name}
+                  </button>
+                ))}
+              </div>
+            </details>
+          )}
           {workspaceEnabled && draft.trim() && (
             <button
               type="button"
