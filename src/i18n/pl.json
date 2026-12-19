@@ -1853,5 +1853,14 @@
   "projectText_portal_failed": "Wyświetla się, gdy nie można wysłać odpowiedzi",
   "projectText_assist_reply": "Standardowa instrukcja dotycząca generowanego przez AI szkicu odpowiedzi dla klienta; zgłoszenie i rozmowa są zgodne z tą instrukcją jako dane",
   "projectText_assist_note": "Standardowa instrukcja dotycząca szkicu notatki wewnętrznej generowanego przez sztuczną inteligencję; zgłoszenie i rozmowa są zgodne z nią jako dane",
-  "projectText_agent_respond": "Standardowa instrukcja dla agenta zarządzanego, który samodzielnie obsługuje zgłoszenia; zgłoszenie i rozmowa są do niej dołączone jako dane, a zasady produktu są z nią zgodne"
+  "projectText_agent_respond": "Standardowa instrukcja dla agenta zarządzanego, który samodzielnie obsługuje zgłoszenia; zgłoszenie i rozmowa są do niej dołączone jako dane, a zasady produktu są z nią zgodne",
+  "assistPresets": "Szybkie polecenia",
+  "assistPresetHint": "Pisze szkic z tym poleceniem. Tekst z pola polecenia zostanie dodany.",
+  "assistPresetGone": "To szybkie polecenie zostało zmienione. Odśwież stronę.",
+  "operatorSettingsPresets": "Szybkie polecenia dla szkiców",
+  "operatorSettingsPresetsHint": "Wyświetlane jako przyciski nad funkcjami szkicu. Jedno kliknięcie pisze szkic z poleceniem. Bez wpisów nie jest wyświetlane żadne.",
+  "operatorSettingsPresetName": "Nazwa",
+  "operatorSettingsPresetInstruction": "Polecenie",
+  "operatorSettingsPresetRemove": "Usuń",
+  "operatorSettingsPresetAdd": "Dodaj szybkie polecenie"
 }

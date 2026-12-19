@@ -1,5 +1,6 @@
 import { operatorSettingsInput, operatorSettingsWrite } from "../domain/operator-project-settings";
 import { eq } from "drizzle-orm";
+import { draftPresetsOf } from "../domain/draft-presets";
 import { z } from "zod";
 import { permits, type Principal } from "../domain/permissions";
 import { db } from "./db";
@@ -26,13 +27,29 @@ export function operatorProjectSettings(project: Project) {
   };
 }
 
+// The quick instructions for drafts of a project: its own list, or the standard list in its default language.
+export function projectDraftPresets(
+  project: Pick<typeof projects.$inferSelect, "settings" | "defaultLanguage">,
+) {
+  const workspace = project.settings.operatorWorkspace;
+  const stored =
+    workspace && typeof workspace === "object" && "draftPresets" in workspace
+      ? (workspace as { draftPresets?: unknown }).draftPresets
+      : undefined;
+  return draftPresetsOf(stored, project.defaultLanguage);
+}
+
 export async function getOperatorSettings(principal: Principal, rawId: string) {
   const id = z.uuid().parse(rawId);
   if (principal.kind !== "human" || !permits(principal, id, "config.read"))
     throw new DomainError("forbidden", 403);
   const [project] = await db().select().from(projects).where(eq(projects.id, id));
   if (!project) throw new DomainError("not_found", 404);
-  return { ...operatorProjectSettings(project), version: project.configVersion };
+  return {
+    ...operatorProjectSettings(project),
+    draftPresets: projectDraftPresets(project),
+    version: project.configVersion,
+  };
 }
 
 export async function putOperatorSettings(principal: Principal, rawId: string, input: unknown) {
@@ -53,6 +70,14 @@ export async function putOperatorSettings(principal: Principal, rawId: string, i
     )
       throw new DomainError("forbidden", 403);
 
+    // A client that does not know the quick instructions leaves them out; the stored list stays.
+    if (workspace.draftPresets === undefined) {
+      const previous = operatorSettingsInput
+        .pick({ draftPresets: true })
+        .safeParse(project.settings.operatorWorkspace);
+      if (previous.success && previous.data.draftPresets)
+        workspace.draftPresets = previous.data.draftPresets;
+    }
     const version = expectedVersion + 1;
     await tx
       .update(projects)
@@ -69,6 +94,14 @@ export async function putOperatorSettings(principal: Principal, rawId: string, i
       targetId: id,
       detail: { version, autoPrepareInbound: workspace.autoPrepareInbound },
     });
-    return { ...workspace, color, version };
+    return {
+      ...workspace,
+      draftPresets: projectDraftPresets({
+        settings: { ...project.settings, operatorWorkspace: workspace },
+        defaultLanguage: project.defaultLanguage,
+      }),
+      color,
+      version,
+    };
   });
 }

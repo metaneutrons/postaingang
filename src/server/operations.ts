@@ -3,7 +3,8 @@ import { composeFiles } from "../domain/compose-attachments";
 import { locales, supportedLocale } from "../domain/locale";
 import { checkResult, withholdsOriginal, worstVerdict } from "../domain/inbound-protection";
 import { replyDedupKey } from "../domain/send-receipts";
-import { operatorProjectSettings } from "./operator-project-settings";
+import { operatorProjectSettings, projectDraftPresets } from "./operator-project-settings";
+import { draftPresetChoices } from "../domain/draft-presets";
 import {
   mayGrantOutboundMail,
   outboundMailActions,
@@ -204,6 +205,10 @@ export async function listProjects(
         clock: businessSettingsOf(settings),
         limits: priorityLimitsOf(settings),
         categories: categoriesOf(settings),
+        // The quick instructions for drafts, by identifier and name; the instructions stay on the server.
+        draftPresets: draftPresetChoices(
+          projectDraftPresets({ settings, defaultLanguage: row.defaultLanguage }),
+        ),
         ...(principal.owner && row.archivedAt
           ? { deletionEligibility: await projectDeletionEligibility(row.id) }
           : {}),

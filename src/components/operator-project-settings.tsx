@@ -8,14 +8,41 @@ import {
 } from "../domain/operator-project-settings";
 import { z } from "zod";
 import { mergeFields } from "../domain/settings-merge";
+import {
+  maxDraftPresetInstruction,
+  maxDraftPresetName,
+  maxDraftPresets,
+} from "../domain/draft-presets";
 import { useSettingsLeaveGuard } from "./settings-leave-guard";
 import { Actions, Group, Row, Switch } from "./form";
 import styles from "./operator-project-settings.module.css";
 
 type Settings = z.infer<typeof settingsSchema>;
 type Output = z.infer<typeof outputSchema>;
-type Draft = Omit<Settings, "draftThresholdHours" | "attachmentLimitMiB" | "prompts"> &
-  Settings["prompts"] & { draftThresholdHours: string; attachmentLimitMiB: string };
+// The quick instructions are kept as one JSON string in the form, so that comparing and merging a stale form treat
+// the list as one field, like the other fields.
+type Draft = Omit<
+  Settings,
+  "draftThresholdHours" | "attachmentLimitMiB" | "prompts" | "draftPresets"
+> &
+  Settings["prompts"] & {
+    draftThresholdHours: string;
+    attachmentLimitMiB: string;
+    draftPresets: string;
+  };
+interface PresetRow {
+  name: string;
+  instruction: string;
+}
+const presetRow = z.object({ name: z.string().catch(""), instruction: z.string().catch("") });
+const presetRows = (value: string): PresetRow[] => {
+  try {
+    const parsed = z.array(presetRow).safeParse(JSON.parse(value));
+    return parsed.success ? parsed.data : [];
+  } catch {
+    return [];
+  }
+};
 const fieldLabels = {
   shortLabel: "operatorSettingsBadge",
   color: "operatorSettingsColor",
@@ -25,6 +52,7 @@ const fieldLabels = {
   firstEmail: "operatorSettingsPromptFirstEmail",
   reply: "operatorSettingsPromptReply",
   rewrite: "operatorSettingsPromptRewrite",
+  draftPresets: "operatorSettingsPresets",
 } as const satisfies Record<keyof Draft, string>;
 type Message = "saved" | "stale" | "error";
 
@@ -35,12 +63,16 @@ const draftOf = (settings: Settings): Draft => ({
   attachmentLimitMiB: String(settings.attachmentLimitMiB ?? 10),
   draftThresholdHours: String(settings.draftThresholdHours),
   ...settings.prompts,
+  draftPresets: JSON.stringify(settings.draftPresets ?? []),
 });
 
 function normalized(draft: Draft): Settings | null {
-  const { firstEmail, reply, rewrite, ...fields } = draft;
+  const { firstEmail, reply, rewrite, draftPresets, ...fields } = draft;
   const parsed = settingsSchema.safeParse({
     ...fields,
+    draftPresets: presetRows(draftPresets)
+      .map((row) => ({ name: row.name.trim(), instruction: row.instruction.trim() }))
+      .filter((row) => row.name || row.instruction),
     attachmentLimitMiB: Number(draft.attachmentLimitMiB),
     draftThresholdHours: Number(draft.draftThresholdHours),
     prompts: Object.fromEntries(
@@ -122,7 +154,13 @@ export function OperatorProjectSettings({
     setConflicts((keys) => keys.filter((entry) => entry !== key));
   }
 
-  function display(value: Draft[keyof Draft]) {
+  function display(value: Draft[keyof Draft], key?: keyof Draft) {
+    if (key === "draftPresets" && typeof value === "string")
+      return (
+        presetRows(value)
+          .map((row) => row.name)
+          .join(", ") || "—"
+      );
     if (typeof value === "boolean") return t(value ? "configValueOn" : "configValueOff");
     return value ?? "—";
   }
@@ -313,6 +351,83 @@ export function OperatorProjectSettings({
               </Row>
             ))}
           </Group>
+          <Group note={label("operatorSettingsPresetsHint")}>
+            <h4>{label("operatorSettingsPresets")}</h4>
+            {presetRows(draft.draftPresets).map((row, index, rows) => {
+              const change = (next: PresetRow[]) => {
+                update("draftPresets", JSON.stringify(next));
+              };
+              return (
+                <div key={index} className={styles.preset}>
+                  <Row label={label("operatorSettingsPresetName")}>
+                    {(props) => (
+                      <input
+                        {...props}
+                        type="text"
+                        maxLength={maxDraftPresetName}
+                        autoComplete="off"
+                        value={row.name}
+                        disabled={!canWrite || busy}
+                        onChange={(event) => {
+                          change(
+                            rows.map((entry, at) =>
+                              at === index ? { ...entry, name: event.target.value } : entry,
+                            ),
+                          );
+                        }}
+                      />
+                    )}
+                  </Row>
+                  <Row label={label("operatorSettingsPresetInstruction")} stacked>
+                    {(props) => (
+                      <textarea
+                        {...props}
+                        className={styles.presetInstruction}
+                        maxLength={maxDraftPresetInstruction}
+                        value={row.instruction}
+                        disabled={!canWrite || busy}
+                        onChange={(event) => {
+                          change(
+                            rows.map((entry, at) =>
+                              at === index ? { ...entry, instruction: event.target.value } : entry,
+                            ),
+                          );
+                        }}
+                      />
+                    )}
+                  </Row>
+                  <button
+                    type="button"
+                    className="secondary"
+                    disabled={!canWrite || busy}
+                    onClick={() => {
+                      change(rows.filter((_, at) => at !== index));
+                    }}
+                  >
+                    {label("operatorSettingsPresetRemove")}
+                  </button>
+                </div>
+              );
+            })}
+            <button
+              type="button"
+              className="secondary"
+              disabled={
+                !canWrite || busy || presetRows(draft.draftPresets).length >= maxDraftPresets
+              }
+              onClick={() => {
+                update(
+                  "draftPresets",
+                  JSON.stringify([
+                    ...presetRows(draft.draftPresets),
+                    { name: "", instruction: "" },
+                  ]),
+                );
+              }}
+            >
+              {label("operatorSettingsPresetAdd")}
+            </button>
+          </Group>
           {conflicts.length > 0 && (
             <section aria-labelledby={`${titleId}-conflicts`}>
               <h4 id={`${titleId}-conflicts`}>{t("configConflictTitle")}</h4>
@@ -327,7 +442,7 @@ export function OperatorProjectSettings({
                       resolve(key, false);
                     }}
                   >
-                    {t("configKeepMine", { value: display(draft[key]) })}
+                    {t("configKeepMine", { value: display(draft[key], key) })}
                   </button>
                   <button
                     type="button"
@@ -336,7 +451,7 @@ export function OperatorProjectSettings({
                       resolve(key, true);
                     }}
                   >
-                    {t("configUseCurrent", { value: display(draftOf(saved)[key]) })}
+                    {t("configUseCurrent", { value: display(draftOf(saved)[key], key) })}
                   </button>
                 </fieldset>
               ))}

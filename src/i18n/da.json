@@ -1853,5 +1853,14 @@
   "projectText_portal_failed": "Vises, når et svar ikke kunne sendes",
   "projectText_assist_reply": "Standardinstruktionen for AI-udkastet til et svar til kunden; supportanmodningen og samtalen følger denne som data",
   "projectText_assist_note": "Standardinstruktionen for AI-udkastet til en intern note; supportanmodningen og samtalen følger denne som data",
-  "projectText_agent_respond": "Standardvejledningen for en administreret agent, der selv behandler sager; sagen og samtalen følger den som data, og produktets regler følger den"
+  "projectText_agent_respond": "Standardvejledningen for en administreret agent, der selv behandler sager; sagen og samtalen følger den som data, og produktets regler følger den",
+  "assistPresets": "Hurtige instruktioner",
+  "assistPresetHint": "Skriver et udkast med denne instruktion. Tekst i instruktionsfeltet tilføjes.",
+  "assistPresetGone": "Denne hurtige instruktion er ændret. Genindlæs siden.",
+  "operatorSettingsPresets": "Hurtige instruktioner til udkast",
+  "operatorSettingsPresetsHint": "Vises som knapper over udkastfunktionerne. Ét klik skriver et udkast med instruktionen. Uden poster vises ingen.",
+  "operatorSettingsPresetName": "Navn",
+  "operatorSettingsPresetInstruction": "Instruktion",
+  "operatorSettingsPresetRemove": "Fjern",
+  "operatorSettingsPresetAdd": "Tilføj hurtig instruktion"
 }

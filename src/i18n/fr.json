@@ -1853,5 +1853,14 @@
   "projectText_portal_failed": "Affiché lorsqu'une réponse n'a pas pu être envoyée",
   "projectText_assist_reply": "Instructions standard pour le brouillon de réponse généré par l'IA destiné au client ; le ticket et la conversation s'y conforment en tant que données",
   "projectText_assist_note": "Instruction standard pour le brouillon généré par l'IA d'une note interne ; le ticket et la conversation s'y conforment en tant que données",
-  "projectText_agent_respond": "Instruction standard destinée à un agent géré qui traite les tickets de manière autonome ; le ticket et la conversation s'y conforment en tant que données, et les règles du produit s'y conforment également."
+  "projectText_agent_respond": "Instruction standard destinée à un agent géré qui traite les tickets de manière autonome ; le ticket et la conversation s'y conforment en tant que données, et les règles du produit s'y conforment également.",
+  "assistPresets": "Instructions rapides",
+  "assistPresetHint": "Rédige un brouillon avec cette instruction. Le texte du champ d'instruction est ajouté.",
+  "assistPresetGone": "Cette instruction rapide a été modifiée. Recharge la page.",
+  "operatorSettingsPresets": "Instructions rapides pour les brouillons",
+  "operatorSettingsPresetsHint": "Affichées comme boutons au-dessus des commandes de brouillon. Un clic rédige un brouillon avec l'instruction. Sans entrée, aucune n'est affichée.",
+  "operatorSettingsPresetName": "Nom",
+  "operatorSettingsPresetInstruction": "Instruction",
+  "operatorSettingsPresetRemove": "Supprimer",
+  "operatorSettingsPresetAdd": "Ajouter une instruction rapide"
 }

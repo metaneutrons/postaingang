@@ -980,6 +980,24 @@ label {
     padding: 8px var(--composer-control-inset);
     border-top: 1px solid var(--line);
 }
+.assist-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px var(--composer-control-inset) 0;
+    border-top: 1px solid var(--line);
+}
+.assist-presets + .assist-row {
+    border-top: 0;
+}
+.assist-presets button {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+}
 .assist-prompt {
     flex: 1 0 100%;
     min-width: 0;

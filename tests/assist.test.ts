@@ -28,6 +28,7 @@ import { assistDraft } from "../src/server/assist";
 import type { Answer, Call } from "../src/server/ai-provider";
 import { assistInput, assistLimits, assistPrompt, assistSystem } from "../src/domain/assist";
 import { textKeys } from "../src/domain/texts";
+import { draftPresetId, standardDraftPresets } from "../src/domain/draft-presets";
 import type { Principal } from "../src/domain/permissions";
 import { seal } from "../src/server/crypto";
 import { env } from "../src/server/env";
@@ -369,6 +370,23 @@ describe("a draft", () => {
     await assistDraft(both, ticketId, { mode: "reply" }, second.deps);
     expect(second.calls[0]?.system).not.toContain("discount");
     expect(second.calls[0]?.prompt).not.toContain("Dear Kim, thanks");
+  });
+  it("resolves a quick instruction of the project and adds the typed instruction to it", async () => {
+    await profile("reply.draft");
+    const [decline] = standardDraftPresets("en");
+    const id = draftPresetId(decline?.name ?? "");
+    const { calls, deps } = fake(answer());
+    await assistDraft(
+      both,
+      ticketId,
+      { mode: "reply", preset: id, instruction: "Mention the new catalogue" },
+      deps,
+    );
+    expect(calls[0]?.system).toContain(decline?.instruction ?? "-");
+    expect(calls[0]?.system).toContain("Mention the new catalogue");
+    await expect(
+      assistDraft(both, ticketId, { mode: "reply", preset: "00000000" }, fake(answer()).deps),
+    ).rejects.toMatchObject({ code: "preset_unknown", status: 409 });
   });
   it("uses the latest original German register over metadata and an informal current draft", async () => {
     await profile("reply.draft");

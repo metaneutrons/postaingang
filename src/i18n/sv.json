@@ -1853,5 +1853,14 @@
   "projectText_portal_failed": "Visas när ett svar inte kunde skickas",
   "projectText_assist_reply": "Standardinstruktionen för AI-utkastet till ett svar till kunden; ärendet och konversationen följer den som data",
   "projectText_assist_note": "Standardinstruktionen för AI-utkastet till en intern anteckning; ärendet och konversationen följer den som data",
-  "projectText_agent_respond": "Standardinstruktionen för en hanterad agent som hanterar ärenden självständigt; ärendet och konversationen följer den som data, och produktens regler följer den"
+  "projectText_agent_respond": "Standardinstruktionen för en hanterad agent som hanterar ärenden självständigt; ärendet och konversationen följer den som data, och produktens regler följer den",
+  "assistPresets": "Snabbinstruktioner",
+  "assistPresetHint": "Skriver ett utkast med den här instruktionen. Text i instruktionsfältet läggs till.",
+  "assistPresetGone": "Den här snabbinstruktionen har ändrats. Ladda om sidan.",
+  "operatorSettingsPresets": "Snabbinstruktioner för utkast",
+  "operatorSettingsPresetsHint": "Visas som knappar ovanför utkastfunktionerna. Ett klick skriver ett utkast med instruktionen. Utan poster visas ingen.",
+  "operatorSettingsPresetName": "Namn",
+  "operatorSettingsPresetInstruction": "Instruktion",
+  "operatorSettingsPresetRemove": "Ta bort",
+  "operatorSettingsPresetAdd": "Lägg till snabbinstruktion"
 }
