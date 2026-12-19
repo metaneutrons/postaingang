@@ -1853,5 +1853,14 @@
   "projectText_portal_failed": "Wird angezeigt, wenn eine Antwort nicht gesendet werden konnte",
   "projectText_assist_reply": "Die Standardanweisung für den KI-Entwurf einer Antwort an den Kunden; das Ticket und der Gesprächsverlauf dienen dabei als Datengrundlage",
   "projectText_assist_note": "Die Standardanweisung für den KI-Entwurf einer internen Notiz; das Ticket und die Konversation folgen als Daten",
-  "projectText_agent_respond": "Die Standardanweisung für einen verwalteten Agenten, der Tickets eigenständig bearbeitet; das Ticket und die Konversation werden als Daten angehängt, und die Regeln des Produkts werden befolgt"
+  "projectText_agent_respond": "Die Standardanweisung für einen verwalteten Agenten, der Tickets eigenständig bearbeitet; das Ticket und die Konversation werden als Daten angehängt, und die Regeln des Produkts werden befolgt",
+  "assistPresets": "Kurzbefehle",
+  "assistPresetHint": "Schreibt einen Entwurf mit dieser Anweisung. Text im Anweisungsfeld wird ergänzt.",
+  "assistPresetGone": "Dieser Kurzbefehl wurde geändert. Lade die Seite neu.",
+  "operatorSettingsPresets": "Kurzbefehle für Entwürfe",
+  "operatorSettingsPresetsHint": "Erscheinen als Knöpfe über den Entwurfsfunktionen. Ein Klick schreibt einen Entwurf mit der Anweisung. Ohne Einträge wird keiner angezeigt.",
+  "operatorSettingsPresetName": "Name",
+  "operatorSettingsPresetInstruction": "Anweisung",
+  "operatorSettingsPresetRemove": "Entfernen",
+  "operatorSettingsPresetAdd": "Kurzbefehl hinzufügen"
 }

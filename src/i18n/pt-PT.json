@@ -1853,5 +1853,14 @@
   "projectText_portal_failed": "Exibido quando não foi possível enviar uma resposta",
   "projectText_assist_reply": "A instrução padrão para o rascunho gerado pela IA de uma resposta ao cliente; o ticket e a conversa seguem essa instrução como dados",
   "projectText_assist_note": "A instrução padrão para o rascunho gerado pela IA de uma nota interna; o ticket e a conversa seguem essa instrução como dados",
-  "projectText_agent_respond": "A instrução padrão para um agente gerido que trata os tickets de forma autónoma; o ticket e a conversa seguem essa instrução como dados, e as regras do produto seguem-na"
+  "projectText_agent_respond": "A instrução padrão para um agente gerido que trata os tickets de forma autónoma; o ticket e a conversa seguem essa instrução como dados, e as regras do produto seguem-na",
+  "assistPresets": "Instruções rápidas",
+  "assistPresetHint": "Escreve um rascunho com esta instrução. O texto do campo de instrução é acrescentado.",
+  "assistPresetGone": "Esta instrução rápida foi alterada. Recarrega a página.",
+  "operatorSettingsPresets": "Instruções rápidas para rascunhos",
+  "operatorSettingsPresetsHint": "Aparecem como botões acima dos controlos de rascunho. Um clique escreve um rascunho com a instrução. Sem entradas, nenhuma é mostrada.",
+  "operatorSettingsPresetName": "Nome",
+  "operatorSettingsPresetInstruction": "Instrução",
+  "operatorSettingsPresetRemove": "Remover",
+  "operatorSettingsPresetAdd": "Adicionar instrução rápida"
 }

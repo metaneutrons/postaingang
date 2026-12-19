@@ -1654,6 +1654,10 @@
                         "firstEmailAssist": {
                           "type": "boolean"
                         },
+                        "draftPresets": {
+                          "description": "Quick instructions for drafts: draftPresets in GET /projects and preset in POST /tickets/{ticketId}/draft-assist",
+                          "type": "boolean"
+                        },
                         "rewrite": {
                           "type": "boolean"
                         },
@@ -15651,6 +15655,30 @@
                       ],
                       "additionalProperties": false
                     },
+                    "draftPresets": {
+                      "maxItems": 12,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 40
+                          },
+                          "instruction": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 1000
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "instruction"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
                     "version": {
                       "type": "integer",
                       "exclusiveMinimum": 0,
@@ -15784,6 +15812,30 @@
                     ],
                     "additionalProperties": false
                   },
+                  "draftPresets": {
+                    "maxItems": 12,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 40
+                        },
+                        "instruction": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 1000
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "instruction"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
                   "expectedVersion": {
                     "type": "integer",
                     "exclusiveMinimum": 0,
@@ -15879,6 +15931,30 @@
                         "rewrite"
                       ],
                       "additionalProperties": false
+                    },
+                    "draftPresets": {
+                      "maxItems": 12,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 40
+                          },
+                          "instruction": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 1000
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "instruction"
+                        ],
+                        "additionalProperties": false
+                      }
                     },
                     "version": {
                       "type": "integer",
@@ -27990,6 +28066,11 @@
                     "type": "string",
                     "maxLength": 1000
                   },
+                  "preset": {
+                    "description": "Identifier of a quick instruction of the project, from draftPresets of GET /projects",
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}$"
+                  },
                   "current": {
                     "description": "Text already typed in the editor; the draft continues or improves it",
                     "type": "string",
@@ -37338,6 +37419,25 @@
               ]
             }
           },
+          "draftPresets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ],
+              "additionalProperties": false
+            }
+          },
           "deletionEligibility": {
             "type": "object",
             "properties": {
@@ -37398,7 +37498,8 @@
           "categories",
           "tagColors",
           "archivedAt",
-          "actions"
+          "actions",
+          "draftPresets"
         ],
         "additionalProperties": false
       },

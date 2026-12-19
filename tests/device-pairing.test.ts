@@ -465,6 +465,7 @@ describe("human device pairing", () => {
       try {
         expect((await capabilities()).features).toMatchObject({
           draftAssist: true,
+          draftPresets: true,
           rewrite: true,
           messageTranslations: true,
         });
@@ -474,6 +475,7 @@ describe("human device pairing", () => {
           drafts: true,
           draftAssist: false,
           firstEmailAssist: false,
+          draftPresets: false,
           rewrite: false,
           inboundSuggestions: false,
           messageTranslations: false,

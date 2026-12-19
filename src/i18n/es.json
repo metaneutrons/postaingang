@@ -1853,5 +1853,14 @@
   "projectText_portal_failed": "Se muestra cuando no se ha podido enviar una respuesta",
   "projectText_assist_reply": "La instrucción estándar para el borrador generado por IA de una respuesta al cliente; el ticket y la conversación se ajustan a ella como datos.",
   "projectText_assist_note": "Las instrucciones estándar para el borrador generado por IA de una nota interna; el ticket y la conversación se ajustan a ellas como datos.",
-  "projectText_agent_respond": "Las instrucciones estándar para un agente gestionado que tramita los tickets por sí mismo; el ticket y la conversación se ajustan a ellas como datos, y las reglas del producto también se ajustan a ellas."
+  "projectText_agent_respond": "Las instrucciones estándar para un agente gestionado que tramita los tickets por sí mismo; el ticket y la conversación se ajustan a ellas como datos, y las reglas del producto también se ajustan a ellas.",
+  "assistPresets": "Instrucciones rápidas",
+  "assistPresetHint": "Escribe un borrador con esta instrucción. Se añade el texto del campo de instrucción.",
+  "assistPresetGone": "Esta instrucción rápida ha cambiado. Recarga la página.",
+  "operatorSettingsPresets": "Instrucciones rápidas para borradores",
+  "operatorSettingsPresetsHint": "Se muestran como botones sobre los controles de borrador. Un clic escribe un borrador con la instrucción. Sin entradas no se muestra ninguna.",
+  "operatorSettingsPresetName": "Nombre",
+  "operatorSettingsPresetInstruction": "Instrucción",
+  "operatorSettingsPresetRemove": "Quitar",
+  "operatorSettingsPresetAdd": "Añadir instrucción rápida"
 }

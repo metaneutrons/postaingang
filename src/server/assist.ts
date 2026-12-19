@@ -12,7 +12,8 @@ import {
 import { rewriteSource } from "../domain/operator-assist";
 import { detectGermanRegister, detectLanguage } from "../domain/language";
 import { operatorWorkspaceEnabled } from "./env";
-import { operatorProjectSettings } from "./operator-project-settings";
+import { operatorProjectSettings, projectDraftPresets } from "./operator-project-settings";
+import { presetInstruction } from "../domain/draft-presets";
 import type { AiFailure } from "../domain/ai";
 import { allowedProjectIds, permits, type Principal } from "../domain/permissions";
 import { effectiveText } from "../domain/texts";
@@ -79,6 +80,13 @@ export async function assistDraft(
   if (!project) throw new DomainError("not_found", 404);
   if (project.archivedAt) throw new DomainError("project_archived", 409);
   const settings = operatorProjectSettings(project);
+  // A quick instruction is resolved here, so that its wording stays with the project; one that was renamed or removed
+  // since the editor loaded the list is refused, and the editor loads it again.
+  const instruction =
+    request.preset === undefined
+      ? request.instruction
+      : presetInstruction(projectDraftPresets(project), request.preset, request.instruction);
+  if (instruction === null) throw new DomainError("preset_unknown", 409);
   const rows = await db()
     .select()
     .from(messages)
@@ -141,7 +149,7 @@ export async function assistDraft(
         standard: request.rewrite?.selection
           ? standard + " Return only the replacement for the selected text."
           : standard,
-        instruction: request.instruction,
+        instruction,
         boundary,
         ...(request.mode === "reply"
           ? {
@@ -188,6 +196,7 @@ export async function assistDraft(
         runId: outcome.runId,
         actorKind,
         withInstruction: Boolean(request.instruction),
+        ...(request.preset ? { preset: request.preset } : {}),
         withText: Boolean(request.current),
         knowledgePassages: found?.passages.length ?? 0,
         cannedReplies: canned.length,

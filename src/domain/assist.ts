@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { draftPresetIdPattern } from "./draft-presets";
 import {
   customerReplyLanguageInstruction,
   firstEmailLanguageInstruction,
@@ -30,6 +31,15 @@ export const assistInput = z
       .max(assistLimits.instruction)
       .optional()
       .describe("Optional instruction for this draft only"),
+    // A quick instruction of the project by its identifier (see `draft-presets.ts`); the instruction above, if
+    // any, is added to it.
+    preset: z
+      .string()
+      .regex(draftPresetIdPattern)
+      .optional()
+      .describe(
+        "Identifier of a quick instruction of the project, from draftPresets of GET /projects",
+      ),
     // What is in the field now; the draft continues or improves it.
     current: z
       .string()

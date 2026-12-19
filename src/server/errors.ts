@@ -13,6 +13,8 @@ export class DomainError extends Error {
       | "rate_limited"
       // A model answered, but not with a translation that can be shown.
       | "translation_unusable"
+      // A quick instruction for a draft that the project no longer has.
+      | "preset_unknown"
       // A source outside the product that was asked did not answer as needed.
       | "source_unavailable"
       // The project is archived: it keeps its data and takes no change.

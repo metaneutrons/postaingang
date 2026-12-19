@@ -68,6 +68,8 @@ interface Props {
   onAccepted: () => void;
   onSendNext?: (() => void) | undefined;
   workspaceEnabled: boolean;
+  // The quick instructions of the project for a draft of a reply.
+  presets?: { id: string; name: string }[];
 }
 
 export function TicketComposer({
@@ -80,6 +82,7 @@ export function TicketComposer({
   onAccepted,
   onSendNext,
   workspaceEnabled,
+  presets = [],
 }: Props) {
   const t = useTranslations();
   const draftTranslationLanguage = preferredTranslationLanguage(incomingLanguage);
@@ -147,6 +150,7 @@ export function TicketComposer({
   // A draft that a model wrote: running, the instruction for the next one, what the
   // field held before (to undo it) and what to tell the person about it.
   const [assisting, setAssisting] = useState(false);
+  const presetMenu = useRef<HTMLDetailsElement>(null);
   const [instruction, setInstruction] = useState("");
   const [undo, setUndo] = useState<string | null>(null);
   const [undoLanguage, setUndoLanguage] = useState<string | null>(null);
@@ -167,8 +171,9 @@ export function TicketComposer({
       [internal ? "note" : "reply"]: language,
     }));
   }
-  // Ask the project's AI task to draft a reply, note or selected-text rewrite.
-  async function assist(rewrite = false): Promise<void> {
+  // Ask the project's AI task to draft a reply, note or selected-text rewrite. A quick instruction of the project
+  // is sent by its identifier; the server adds what is typed in the instruction field.
+  async function assist(rewrite = false, preset?: string): Promise<void> {
     if (!canWrite || !composer.ready || composer.needsAudience) return;
     const asked = internal;
     const before = draft;
@@ -190,6 +195,7 @@ export function TicketComposer({
         body: JSON.stringify({
           mode: internal ? "note" : "reply",
           ...(instruction.trim() ? { instruction: instruction.trim() } : {}),
+          ...(preset ? { preset } : {}),
           ...(draft.trim() ? { current: draft } : {}),
           ...(useKnowledge ? { knowledge: true } : {}),
           ...(workspaceEnabled ? { draftVersion: composer.version } : {}),
@@ -197,6 +203,16 @@ export function TicketComposer({
         }),
       });
       if (!response.ok) {
+        if (preset && response.status === 409) {
+          const failure = (await response
+            .clone()
+            .json()
+            .catch(() => null)) as { error?: string } | null;
+          if (failure?.error === "preset_unknown") {
+            showError("assistPresetGone");
+            return;
+          }
+        }
         await showProviderError(response, asked);
         return;
       }
@@ -548,6 +564,32 @@ export function TicketComposer({
             <Sparkles size={14} />
             {t(assisting ? "assistWorking" : "assistButton")}
           </button>
+          {!internal && presets.length > 0 && conversation.actions.includes("ticket.reply") && (
+            <details ref={presetMenu} className="assist-presets">
+              <summary title={t("assistPresetHint")}>
+                <Sparkles size={14} aria-hidden />
+                {t("assistPresets")}
+                <ChevronDown size={12} aria-hidden />
+              </summary>
+              <div role="group" aria-label={t("assistPresets")}>
+                {presets.map((preset) => (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    disabled={
+                      assisting || sending || !composer.ready || composer.needsAudience || !canWrite
+                    }
+                    onClick={() => {
+                      presetMenu.current?.removeAttribute("open");
+                      void assist(false, preset.id);
+                    }}
+                  >
+                    {preset.name}
+                  </button>
+                ))}
+              </div>
+            </details>
+          )}
           {workspaceEnabled && draft.trim() && (
             <button
               type="button"
