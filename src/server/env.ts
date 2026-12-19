@@ -6,6 +6,20 @@ const optionalSetting = z.preprocess(
 const schema = z
   .object({
     APP_URL: z.url().default("http://localhost:3000"),
+    // Further addresses at which the same installation is reached, comma-separated (for example a second name of a
+    // demonstration installation). Requests from them are accepted like those from APP_URL: sign-in, changes from the
+    // browser, MCP, and they are never taken for a name of a customer page. APP_URL stays the address the product
+    // writes into links, mail, pairing and passkeys. An empty value is none.
+    APP_URL_ALIASES: z.preprocess(
+      (value) =>
+        typeof value === "string"
+          ? value
+              .split(",")
+              .map((entry) => entry.trim())
+              .filter((entry) => entry !== "")
+          : value,
+      z.array(z.url({ protocol: /^https?$/ })).default([]),
+    ),
     OPERATOR_WORKSPACE_ENABLED: z.enum(["true", "false"]).default("true"),
     // Isolates the installation: nothing leaves it. The worker sends no mail, notification, webhook or push, reads no
     // mailbox, calls no model and no other service; every call of a model is refused (ai_paused). Only work that stays

@@ -7,7 +7,7 @@ import { apiTokens } from "./db/api-token-schema";
 import { agents, projects, user } from "./db/schema";
 import { grantsOf } from "./grants";
 import { DomainError } from "./errors";
-import { env } from "./env";
+import { isApplicationOrigin } from "./app-origins";
 import type { Grant, Principal } from "../domain/permissions";
 import { archivedActions } from "./archive";
 export function tokenHash(value: string): string {
@@ -160,9 +160,6 @@ export async function identify(
   return { id: operator.id, kind: "human", active: operator.active, owner: operator.owner, grants };
 }
 export function requireMutationOrigin(request: Request): void {
-  if (
-    !request.headers.has("authorization") &&
-    request.headers.get("origin") !== new URL(env().APP_URL).origin
-  )
+  if (!request.headers.has("authorization") && !isApplicationOrigin(request.headers.get("origin")))
     throw new DomainError("forbidden", 403);
 }

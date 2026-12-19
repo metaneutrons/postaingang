@@ -3,7 +3,7 @@ import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/
 import { z } from "zod";
 import { identify } from "./principal";
 import { DomainError } from "./errors";
-import { env } from "./env";
+import { isApplicationOrigin } from "./app-origins";
 import { allowedProjectIds, isAction, permits, type Principal } from "../domain/permissions";
 import { errorOf } from "./api/router";
 import { Reply } from "./api/reply";
@@ -177,7 +177,7 @@ export async function mcpRequest(request: Request): Promise<Response> {
     if (!request.headers.get("authorization")?.startsWith("Bearer "))
       throw new DomainError("unauthenticated", 401);
     const origin = request.headers.get("origin");
-    if (origin && origin !== new URL(env().APP_URL).origin) throw new DomainError("forbidden", 403);
+    if (origin && !isApplicationOrigin(origin)) throw new DomainError("forbidden", 403);
     const principal = await identify(request.headers);
     const server = new McpServer(
       { name: "PostAIngang", version: "0.1.0" },
