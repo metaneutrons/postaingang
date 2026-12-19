@@ -3,7 +3,7 @@ import { assertProjectOpen } from "./archive";
 import { createHash } from "node:crypto";
 import { and, desc, eq, gt, inArray, isNull, ne, or, sql } from "drizzle-orm";
 import { simpleParser, type AddressObject } from "mailparser";
-import TurndownService from "turndown";
+import { htmlToMarkdown } from "./mail-html";
 import type { Tx } from "./changes";
 import { db } from "./db";
 import { attachments, connections, ingress, jobs, messages, projects, tickets } from "./db/schema";
@@ -120,21 +120,7 @@ function referenceIds(inReplyTo: string | undefined, references: string | string
     .filter((value) => isMessageId(value));
   return [...new Set(all)];
 }
-const turndown = new TurndownService({ codeBlockStyle: "fenced", headingStyle: "atx" });
-// Signature blocks marked by Gmail and Outlook get the standard "-- "
-// delimiter, so the extraction treats them like a plain-text signature.
-turndown.addRule("signature", {
-  filter: (node) =>
-    node.nodeName === "DIV" &&
-    (/\bgmail_signature\b/.test(node.getAttribute("class") ?? "") ||
-      node.getAttribute("id") === "Signature"),
-  replacement: (content) => `\n\n-- \n${content}\n`,
-});
-// HTML keeps lists, links and code better than the derived text part;
-// quoted history becomes "> " lines that the extraction recognises.
-export function htmlToMarkdown(html: string): string {
-  return turndown.turndown(html);
-}
+export { htmlToMarkdown } from "./mail-html";
 // The ticket that a reply continues: a reference to one of its messages in this project, from the
 // requester of the ticket. Claimed identifiers alone, or another sender, find none.
 // Mailjet sets the Message-ID of its mails itself and does not document its form. If a reply names a mail
