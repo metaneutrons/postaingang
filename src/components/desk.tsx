@@ -225,6 +225,8 @@ interface Project {
   // The limits of the clock for each priority, and the categories that a ticket of the project can have.
   limits: Record<string, { warnHours: number; overdueHours: number }>;
   categories: string[];
+  // The quick instructions for drafts that the editor offers.
+  draftPresets?: { id: string; name: string }[];
   // The colours that the project gave to tags.
   tagColors: Record<string, string>;
 }
@@ -2193,6 +2195,7 @@ export function Desk({
                         incomingLanguage={incomingLanguage}
                         composer={composer}
                         workspaceEnabled={workspaceEnabled}
+                        presets={projectById.get(conversation.ticket.projectId)?.draftPresets ?? []}
                         operatorId={operator.id}
                         initialLocale={initialLocale}
                         onError={(key, seconds) => {

@@ -1853,5 +1853,14 @@
   "projectText_portal_failed": "Wordt weergegeven wanneer er geen antwoord kon worden verzonden",
   "projectText_assist_reply": "De standaardinstructie voor het AI-ontwerp van een antwoord aan de klant; het ticket en het gesprek volgen deze als gegevens",
   "projectText_assist_note": "De standaardinstructie voor het AI-concept van een interne notitie; het ticket en het gesprek volgen deze als gegevens",
-  "projectText_agent_respond": "De standaardinstructie voor een beheerde agent die zelfstandig tickets afhandelt; het ticket en de conversatie worden als gegevens hieraan gekoppeld, en de regels van het product worden hierin gevolgd"
+  "projectText_agent_respond": "De standaardinstructie voor een beheerde agent die zelfstandig tickets afhandelt; het ticket en de conversatie worden als gegevens hieraan gekoppeld, en de regels van het product worden hierin gevolgd",
+  "assistPresets": "Snelle instructies",
+  "assistPresetHint": "Schrijft een concept met deze instructie. Tekst in het instructieveld wordt toegevoegd.",
+  "assistPresetGone": "Deze snelle instructie is gewijzigd. Laad de pagina opnieuw.",
+  "operatorSettingsPresets": "Snelle instructies voor concepten",
+  "operatorSettingsPresetsHint": "Verschijnen als knoppen boven de conceptfuncties. Eén klik schrijft een concept met de instructie. Zonder items wordt er geen getoond.",
+  "operatorSettingsPresetName": "Naam",
+  "operatorSettingsPresetInstruction": "Instructie",
+  "operatorSettingsPresetRemove": "Verwijderen",
+  "operatorSettingsPresetAdd": "Snelle instructie toevoegen"
 }

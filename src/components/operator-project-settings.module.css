@@ -33,3 +33,21 @@
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
+
+.preset {
+    display: grid;
+    gap: 8px;
+    padding-block: 8px;
+    border-block-end: 1px solid var(--border, rgb(127 127 127 / 25%));
+}
+
+.preset > button {
+    justify-self: start;
+}
+
+.presetInstruction {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 4rem;
+    resize: vertical;
+}

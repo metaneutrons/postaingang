@@ -980,6 +980,41 @@ label {
     padding: 8px var(--composer-control-inset);
     border-top: 1px solid var(--line);
 }
+.assist-presets {
+    position: relative;
+}
+.assist-presets summary {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    font-size: 11px;
+    line-height: 1.2;
+    list-style: none;
+}
+.assist-presets summary::-webkit-details-marker {
+    display: none;
+}
+.assist-presets > div {
+    position: absolute;
+    inset-block-end: calc(100% + 6px);
+    inset-inline-start: 0;
+    z-index: 20;
+    display: grid;
+    min-width: 200px;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--panel);
+    box-shadow: 0 6px 20px rgb(0 0 0 / 18%);
+}
+.assist-row .assist-presets > div button {
+    justify-content: flex-start;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    text-align: start;
+}
 .assist-prompt {
     flex: 1 0 100%;
     min-width: 0;

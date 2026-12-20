@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { draftPresetList } from "./draft-presets";
 
 const prompt = z.string().trim().min(1).max(8_000).nullable();
 
@@ -9,6 +10,8 @@ export const operatorSettingsInput = z.strictObject({
   draftThresholdHours: z.number().int().min(1).max(720),
   autoPrepareInbound: z.boolean(),
   prompts: z.strictObject({ firstEmail: prompt, reply: prompt, rewrite: prompt }),
+  // Quick instructions for drafts (see `draft-presets.ts`); left out, the project keeps the standard list.
+  draftPresets: draftPresetList.optional(),
 });
 
 export const operatorSettingsWrite = operatorSettingsInput.extend({

@@ -59,6 +59,12 @@ export const ClientCapabilityRoutes: Route[] = [
           .optional()
           .describe("Drafts and rewrites by a model; false while the installation is isolated"),
         firstEmailAssist: z.boolean(),
+        draftPresets: z
+          .boolean()
+          .optional()
+          .describe(
+            "Quick instructions for drafts: draftPresets in GET /projects and preset in POST /tickets/{ticketId}/draft-assist",
+          ),
         rewrite: z.boolean(),
         inboundSuggestions: z.boolean(),
         webPush: z.boolean(),
@@ -100,6 +106,7 @@ export const ClientCapabilityRoutes: Route[] = [
           composerContext: enabled,
           draftAssist: models,
           firstEmailAssist: models,
+          draftPresets: models,
           rewrite: models,
           inboundSuggestions: models,
           webPush: Boolean(push.webPush),

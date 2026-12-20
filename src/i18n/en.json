@@ -1853,5 +1853,14 @@
   "projectText_portal_failed": "Shown when a reply could not be sent",
   "projectText_assist_reply": "The standard instruction for the AI draft of a reply to the customer; the ticket and the conversation follow it as data",
   "projectText_assist_note": "The standard instruction for the AI draft of an internal note; the ticket and the conversation follow it as data",
-  "projectText_agent_respond": "The standard instruction for a managed agent that works tickets by itself; the ticket and the conversation follow it as data, and the rules of the product follow it"
+  "projectText_agent_respond": "The standard instruction for a managed agent that works tickets by itself; the ticket and the conversation follow it as data, and the rules of the product follow it",
+  "assistPresets": "Quick instructions",
+  "assistPresetHint": "Writes a draft with this instruction. Text in the instruction field is added.",
+  "assistPresetGone": "This quick instruction was changed. Reload the page.",
+  "operatorSettingsPresets": "Quick instructions for drafts",
+  "operatorSettingsPresetsHint": "Shown as buttons above the draft controls. One click writes a draft with the instruction. Remove all to show none.",
+  "operatorSettingsPresetName": "Name",
+  "operatorSettingsPresetInstruction": "Instruction",
+  "operatorSettingsPresetRemove": "Remove",
+  "operatorSettingsPresetAdd": "Add quick instruction"
 }

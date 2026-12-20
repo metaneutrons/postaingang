@@ -71,6 +71,8 @@ export const projectSummary = z
     archivedAt: isoDate.nullable(),
     // What the caller may do in the project, so a list can offer only the actions that will succeed.
     actions: z.array(z.enum(actions)),
+    // The quick instructions for drafts that the editor offers, by identifier and name.
+    draftPresets: z.array(z.object({ id: z.string(), name: z.string() })),
     // Present only for owners; the export and its reason are checked again under the project lock on deletion.
     deletionEligibility: deletionEligibility.optional(),
   })
