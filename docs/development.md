@@ -2910,6 +2910,11 @@ deployment tool.
   unless `DATABASE_URL` is given. `OWNER_CLAIM_TOKEN` (32 characters or more) is needed
   once, to claim the first owner at `/setup`; remove it afterwards. An empty value counts as
   none.
+- **Further addresses:** `APP_URL_ALIASES` takes more addresses of the same installation,
+  comma-separated (for example `https://test.example.org`). Sign-in, changes from the browser and MCP
+  are accepted from them as from `APP_URL`, and they are never taken for a name of a customer page.
+  `APP_URL` stays the address in links, mail, the pairing of the native app, passkeys and sign-in with
+  an identity provider. Each name must reach the same web server (DNS, proxy or tunnel).
 - **Database connections:** the web server keeps up to ten connections (`DATABASE_POOL_MAX`) with
   prepared statements. On a platform that starts many short-lived instances behind a pooler,
   ten for each instance exhaust the pooler (a session pool of 15 connections at Supabase gave

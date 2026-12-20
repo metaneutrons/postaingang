@@ -42,6 +42,7 @@ x-image: &image
 x-environment: &environment
   NODE_ENV: production
   APP_URL: ${APP_URL:?The address the product is reached at, for example https://desk.example.org}
+  APP_URL_ALIASES: ${APP_URL_ALIASES:-}
   DATABASE_URL: ${DATABASE_URL:-postgresql://aidesk:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD or DATABASE_URL}@postgres:5432/aidesk}
   BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?32 characters or more}
   OPERATOR_WORKSPACE_ENABLED: ${OPERATOR_WORKSPACE_ENABLED:-true}

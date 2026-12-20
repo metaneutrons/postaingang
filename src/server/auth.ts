@@ -9,6 +9,7 @@ import { limitBounds } from "../domain/limits";
 import { db } from "./db";
 import * as schema from "./db/schema";
 import { env } from "./env";
+import { applicationOrigins } from "./app-origins";
 import { authSecrets } from "./secrets";
 import { getLimits } from "./limits";
 import { passwordSignInAllowed } from "./owner";
@@ -25,7 +26,7 @@ function createAuth() {
     secret: authSecrets().legacy,
     secrets: authSecrets().secrets,
     database: drizzleAdapter(db(), { provider: "pg", schema }),
-    trustedOrigins: [env().APP_URL],
+    trustedOrigins: applicationOrigins(),
     // Outside isolated demos, only owners with TOTP may use a password. It is their
     // recovery path when the identity provider is unavailable.
     emailAndPassword: { enabled: true, disableSignUp: true },

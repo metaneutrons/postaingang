@@ -7,6 +7,7 @@ import { challengeName, challengeValue, hostOf, portalDomainInput } from "../dom
 import { db } from "./db";
 import { audit, portalDomains } from "./db/schema";
 import { env } from "./env";
+import { isApplicationOrigin } from "./app-origins";
 import { DomainError } from "./errors";
 // The names under which the customer page is reached next to the shared address (see the schema for how a name
 // is claimed and proved). A name belongs to a project, which a person who manages it sets, or to the whole
@@ -87,8 +88,14 @@ export async function hostServesProject(
 }
 // The host of the application itself, which is never a portal name.
 export const applicationHost = (): string => new URL(env().APP_URL).host.toLowerCase();
-export const isApplicationHost = (host: string, appUrl: string = env().APP_URL): boolean =>
-  new URL(appUrl).host.toLowerCase() === host.toLowerCase();
+// APP_URL_ALIASES count as the application too (see `app-origins.ts`).
+export const isApplicationHost = (
+  host: string,
+  appUrls: string | string[] = [env().APP_URL, ...env().APP_URL_ALIASES],
+): boolean =>
+  (Array.isArray(appUrls) ? appUrls : [appUrls]).some(
+    (url) => new URL(url).host.toLowerCase() === host.toLowerCase(),
+  );
 // Whether a request may come from this origin: the application's own, or a name that serves a customer page.
 export async function portalOriginAllowed(origin: string | null): Promise<boolean> {
   if (!origin) return false;
@@ -98,7 +105,7 @@ export async function portalOriginAllowed(origin: string | null): Promise<boolea
   } catch {
     return false;
   }
-  if (parsed.origin === new URL(env().APP_URL).origin) return true;
+  if (isApplicationOrigin(parsed.origin)) return true;
   return parsed.protocol === "https:" && (await portalHost(parsed.host)) !== null;
 }
 // The address that a link to the customer page of a project starts with: its oldest verified name; else the

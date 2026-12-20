@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { hostOf, portalHostMayServe } from "./domain/portal-domains";
-import { applicationHost, portalHost } from "./server/portal-domains";
+import { isApplicationHost, portalHost } from "./server/portal-domains";
 // A name that a project or the installation has proved for the customer page serves that page and nothing else: not the desk, not
 // the API, not the sign-in. Any other path on such a name is not found. The address of the application and every
 // name that is not a customer page (the addresses of the platform, a machine on its own port) are left as they
@@ -8,7 +8,7 @@ import { applicationHost, portalHost } from "./server/portal-domains";
 // (503), because it could be a name of a customer page and the rule could not be applied.
 export async function proxy(request: NextRequest): Promise<NextResponse> {
   const host = hostOf(request.headers.get("x-forwarded-host") ?? request.headers.get("host"));
-  if (!host || host === applicationHost()) return NextResponse.next();
+  if (!host || isApplicationHost(host)) return NextResponse.next();
   let found: Awaited<ReturnType<typeof portalHost>>;
   try {
     found = await portalHost(host);
