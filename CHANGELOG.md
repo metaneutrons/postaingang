@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.37.0](https://github.com/metaneutrons/postaingang/compare/v0.36.0...v0.37.0) (2026-12-20)
+
+
+### Features
+
+* accept further addresses of the installation ([#446](https://github.com/metaneutrons/postaingang/issues/446)) ([026f47d](https://github.com/metaneutrons/postaingang/commit/026f47d79466449d74baea4fbe2973de0c0857f3))
+* add AI quick instructions for reply drafts ([#448](https://github.com/metaneutrons/postaingang/issues/448)) ([b485999](https://github.com/metaneutrons/postaingang/commit/b48599951d513dd97f08ddcb8bc3c1534479faf4))
+
+
+### Bug Fixes
+
+* keep style sheets, scripts and hidden content out of inbound mail text ([#447](https://github.com/metaneutrons/postaingang/issues/447)) ([de33c9d](https://github.com/metaneutrons/postaingang/commit/de33c9d377ec36ac49806f0c5739f3f1b2ab6397))
+* keep the quick instruction menu as tall as the assist buttons ([#450](https://github.com/metaneutrons/postaingang/issues/450)) ([6613a2d](https://github.com/metaneutrons/postaingang/commit/6613a2dbb2473a9ef49a250602d2db394df71386))
+* keep the quick instructions on the line of the instruction ([d4d037e](https://github.com/metaneutrons/postaingang/commit/d4d037e2fdb29595c9ae6056be646a56a4b269de))
+* keep the quick instructions on the line of the instruction ([#451](https://github.com/metaneutrons/postaingang/issues/451)) ([d4d037e](https://github.com/metaneutrons/postaingang/commit/d4d037e2fdb29595c9ae6056be646a56a4b269de))
+
 ## [0.36.0](https://github.com/metaneutrons/postaingang/compare/v0.35.0...v0.36.0) (2026-12-19)
 
 
