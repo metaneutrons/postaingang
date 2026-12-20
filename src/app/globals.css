@@ -984,11 +984,12 @@ label {
     position: relative;
 }
 .assist-presets summary {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: 5px;
     cursor: pointer;
-    font-size: 12px;
+    font-size: 11px;
+    line-height: 1.2;
     list-style: none;
 }
 .assist-presets summary::-webkit-details-marker {
