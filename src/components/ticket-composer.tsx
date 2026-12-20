@@ -539,19 +539,53 @@ export function TicketComposer({
               }}
             />
           )}
-          <details className="assist-prompt">
-            <summary>{t("assistInstruction")}</summary>
-            <input
-              type="text"
-              aria-label={t("assistInstruction")}
-              placeholder={t("assistInstructionPlaceholder")}
-              maxLength={assistLimits.instruction}
-              value={instruction}
-              onChange={(event) => {
-                setInstruction(event.target.value);
-              }}
-            />
-          </details>
+          {/* The instruction and the quick instructions share the first line, so the menu does not push the
+              buttons below onto a line of their own (the composer has to fit a low screen). */}
+          <div className="assist-head">
+            <details className="assist-prompt">
+              <summary>{t("assistInstruction")}</summary>
+              <input
+                type="text"
+                aria-label={t("assistInstruction")}
+                placeholder={t("assistInstructionPlaceholder")}
+                maxLength={assistLimits.instruction}
+                value={instruction}
+                onChange={(event) => {
+                  setInstruction(event.target.value);
+                }}
+              />
+            </details>
+            {!internal && presets.length > 0 && conversation.actions.includes("ticket.reply") && (
+              <details ref={presetMenu} className="assist-presets">
+                <summary title={t("assistPresetHint")}>
+                  <Sparkles size={14} aria-hidden />
+                  {t("assistPresets")}
+                  <ChevronDown size={12} aria-hidden />
+                </summary>
+                <div role="group" aria-label={t("assistPresets")}>
+                  {presets.map((preset) => (
+                    <button
+                      key={preset.id}
+                      type="button"
+                      disabled={
+                        assisting ||
+                        sending ||
+                        !composer.ready ||
+                        composer.needsAudience ||
+                        !canWrite
+                      }
+                      onClick={() => {
+                        presetMenu.current?.removeAttribute("open");
+                        void assist(false, preset.id);
+                      }}
+                    >
+                      {preset.name}
+                    </button>
+                  ))}
+                </div>
+              </details>
+            )}
+          </div>
           <button
             type="button"
             disabled={
@@ -564,32 +598,6 @@ export function TicketComposer({
             <Sparkles size={14} />
             {t(assisting ? "assistWorking" : "assistButton")}
           </button>
-          {!internal && presets.length > 0 && conversation.actions.includes("ticket.reply") && (
-            <details ref={presetMenu} className="assist-presets">
-              <summary title={t("assistPresetHint")}>
-                <Sparkles size={14} aria-hidden />
-                {t("assistPresets")}
-                <ChevronDown size={12} aria-hidden />
-              </summary>
-              <div role="group" aria-label={t("assistPresets")}>
-                {presets.map((preset) => (
-                  <button
-                    key={preset.id}
-                    type="button"
-                    disabled={
-                      assisting || sending || !composer.ready || composer.needsAudience || !canWrite
-                    }
-                    onClick={() => {
-                      presetMenu.current?.removeAttribute("open");
-                      void assist(false, preset.id);
-                    }}
-                  >
-                    {preset.name}
-                  </button>
-                ))}
-              </div>
-            </details>
-          )}
           {workspaceEnabled && draft.trim() && (
             <button
               type="button"
